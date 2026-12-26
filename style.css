@@ -58,11 +58,11 @@ h1{margin:0 0 4px;font-size:30px;line-height:1.2;letter-spacing:0}
 
 /* ---------- education timeline ---------- */
 .edu-list{
-  margin-top:20px;display:flex;flex-direction:column;gap:18px;
+  margin-top:0;display:flex;flex-direction:column;gap:16px;
 }
 .edu-item{
   display:grid;grid-template-columns:132px minmax(0,1fr);gap:8px 20px;
-  padding-bottom:18px;border-bottom:1px solid var(--rule);
+  padding-bottom:16px;border-bottom:1px solid var(--rule);
 }
 .edu-item:last-child{padding-bottom:0;border-bottom:0}
 .edu-period{
@@ -87,18 +87,14 @@ h2{
 h2+hr{border:0;border-top:1px solid var(--rule);margin:0 0 20px}
 p{margin:0 0 14px}
 .bio p:last-child{margin-bottom:0}
-.bio blockquote{
-  margin:12px 0 0;padding-left:14px;border-left:2px solid var(--rule);
-  color:var(--muted);font-size:14.5px;
-}
-.bio cite{display:block;margin-top:2px;color:var(--faint);font-style:normal;font-size:13px}
+.bio-intro{margin:0 0 20px}
 
 /* ---------- publications ---------- */
 .grouplabel{
   font-size:12px;letter-spacing:.07em;text-transform:uppercase;
   color:var(--teal);margin:0 0 14px;font-weight:700;
 }
-.grouplabel:not(:first-child){margin-top:30px}
+.grouplabel:not(:first-child){margin-top:26px}
 .pub{
   margin:0 0 22px;padding:0 0 20px;
   border-bottom:1px solid var(--rule);
