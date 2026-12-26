@@ -233,12 +233,17 @@
   <p class="grouplabel">企业实习</p>
 
   <div class="sys no-rule">
-    <h3>VLA 与视觉语言导航的真机部署</h3>
+    <h3>具身智能、空间记忆与真机系统研发</h3>
     <p class="meta">安克创新 Anker · 实习 · 2025 至今</p>
-    <p>从零搭建真机采集与部署环境：以 PICO 头显构建遥操作示教系统，配合定位模块提供连续可复现的
-      位姿输入，使每条轨迹的图像、关节状态与下发指令严格对齐。在 Piper 与 Franka 机械臂上基于
-      &pi;<sub>0.5</sub> 完成叠衣服等柔性物体操作，在宇树 G1 上完成操作策略的真机部署，
-      并在宇树 Go2 上实现自然语言指令驱动的视觉语言导航。</p>
+    <div class="work-items">
+      <p><strong>真机遥操作、VLA 操作与视觉语言导航部署：</strong>从零搭建真机采集与部署环境，以 PICO 头显构建遥操作示教系统并结合定位模块提供连续可复现的位姿输入，使每条轨迹的图像、关节状态与控制指令严格对齐；在 Piper、Franka 机械臂与宇树 G1 上完成基于 &pi;<sub>0.5</sub> 的叠衣服等柔性物体与桌面操作真机部署，并在宇树 Go2 上实现自然语言指令驱动的视觉语言导航。</p>
+      <p><strong>G1D Harness 长程闭环操控编排：</strong>针对单一端到端 VLA 在跨阶段长程任务中容易累计误差的问题，在宇树 G1 / G1D 平台上搭建分层 HarnessVLA 闭环框架，将冻结的底层操作策略封装为受控原语，与底盘导航、姿态对齐、夹爪控制等解析原语解耦协同；高层调度器结合结构化观测与任务记忆负责阶段分解、状态校验与失败恢复，提升长程任务的闭环执行稳定性。</p>
+      <p><strong>World Action Model 单样本（One-Shot）跨域适配实验：</strong>面向冻结的 OpenWAM（12.4B）构建零泄露多任务跨域评测基准（<em>RoboTwin-OneShot</em>），解耦研究相机视角偏移（<code>D_Cam</code>）与外观光照变化（<code>D_App</code>）下的单样本快速适配。系统消融证实仅对 VideoDiT Q/V 投影做目标域纯 RGB LoRA 适配并保持 ActionDiT 冻结，可将户外 L2 难度 <code>stack_bowls_two</code> 成功率从 0/30 提至 20/30（源域保留 8/10），而目标动作监督会导致泛化坍塌；进一步提出免训练的观测空间相机矫正方法 <em>WAM-Rectify</em>，在 3 任务 <code>D_Cam</code> 锁定配对评测（30 局）中将成功率由基线 0/30、微调对照 2/30 提升至 17/30（56.7%，精确 McNemar 检验 <em>p</em> = 7.6&times;10<sup>&minus;6</sup>）。</p>
+      <p><strong>OneAnker「一户一张地图」空间记忆系统与 20 TOPS 端侧落地验证：</strong>搭建面向家庭多设备的统一空间记忆闭环，在免重扫前提下融合存量扫地机/割草机 Cartographer <code>.pbstream</code> 地图、固定摄像头、手机补拍与智能眼镜视角，在 Home2 / EgoLife / ProcTHOR 以及 7 路 60 秒写实独栋别墅（18 m &times; 16 m）和多人多机会议室仿真中打通全流程：跨源刚体配准将残差分别收敛至 4.60 cm 与 3.02 cm，结合 HY-WorldMirror-2.0 三维重建、零真值泄露的 Qwen2.5-VL 单路因果事件流（空目录复跑 78/78 一致）与 Spatial-GraphRAG 实现跨机位时空记忆问答；并完成 20 TOPS 端侧中枢（MindBase）的 Roofline 建模与消融验证，通过 Track 级事件门控将 VLM 调用压降 85.7%–87.6%（P0 告警 P99 延迟 44.9 ms），实现 23.9 MB INT8 轻量化 CPU 检索（P95 &le; 43.2 ms）。</p>
+      <p><strong>长程具身导航空间记忆压缩与按需视觉召回：</strong>针对 HM3D GOAT-Bench 连续多目标导航中全景视觉特征显存膨胀与上下文淘汰遗忘问题，设计免 VLM 微调的二阶空间残差量化记忆（<code>SpatialResidualVQ</code>），将每视角 122.8 KB 的 Qwen2.5-VL + DINOv3 特征压缩 7,680&times; 至 16 B <code>uint8</code> 编码；配合 0.82M 轻量双余弦探针与淘汰触发式软召回，仅对选中历史视角做 3.4 ms 按需视觉通路解码，在 Dev-290（2,148 子任务）与盲测 Holdout Vault-70（521 子任务）上分别达到 50.61% 与 54.13% 成功率，较离散词表微调基线提升 8.9–14.0 个百分点且延迟额外开销低于 0.2%。</p>
+      <p><strong>单全景约束的主动探索三维世界模型（Lyra 2.0 + 3DGS）：</strong>探索以单张真实 360&deg; 全景图为全局几何与光度硬锚点，驱动生成式世界模型 Lyra 2.0 自主规划多轮 80 帧相机轨迹并重建可 6-DoF 自由漫游的高清 3DGS 场景。通过源码级机理审计定位出 DMD 去噪中外部点云硬覆写潜变量 <code>x0</code> 是画面栅格撕裂的根因，将空间记忆保护（锚点槽位钉死与坏深度清洗）与有害去噪覆写解耦，在保持原生照片级画质的前提下提升多轮回访空间一致性。</p>
+      <p><strong>柔性衣物动态抓取与双夹爪策略仿真（MuJoCo / Genesis）：</strong>面向连续柔性布料分拣场景，分别在 MuJoCo 与 Genesis 中构建运行中传送带上的 3D 缝合中空衣物（T 恤、长裤）软体物理仿真环境，配合单臂 6-DoF 双夹爪末端执行器与基于 RGB-D 的双点抓取可供性网络（<code>DualGraspAffordanceNet</code>），完成褶皱衣物动态抓取、提拉与投框的端到端训练与闭环评测。</p>
+    </div>
     <div class="gallery anker-gallery">
       <video controls muted playsinline preload="metadata"
         aria-label="宇树机器人页面管理演示">

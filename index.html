@@ -240,15 +240,72 @@
   <p class="grouplabel">Industry Internship</p>
 
   <div class="sys no-rule">
-    <h3>Deploying VLA policies and vision-language navigation on real robots</h3>
+    <h3>Embodied AI, Spatial Memory &amp; Real-Robot Systems</h3>
     <p class="meta">Anker Innovations · Internship · 2025 – present</p>
-    <p>I built a physical-robot data-collection and deployment environment with a
-      PICO headset teleoperation demonstration system and a localization module.
-      I aligned images, joint states and issued commands for each trajectory,
-      completed cloth-folding and related manipulation tasks with &pi;<sub>0.5</sub>
-      on Piper and Franka arms, deployed manipulation policies on a Unitree G1,
-      and implemented natural-language-driven vision-language navigation on a
-      Unitree Go2.</p>
+    <div class="work-items">
+      <p><strong>Real-Robot Teleoperation, VLA Manipulation &amp; VLN Deployment.</strong>
+        Built a physical-robot data-collection and deployment stack from scratch,
+        combining a PICO headset teleoperation system with localization to align
+        images, joint states, and issued commands across trajectories. Deployed
+        &pi;<sub>0.5</sub> cloth-folding and manipulation policies on Piper,
+        Franka, and Unitree G1 robots, and implemented natural-language-driven
+        vision-language navigation on a Unitree Go2.</p>
+      <p><strong>G1D Harness for Long-Horizon Closed-Loop Manipulation.</strong>
+        Built a hierarchical HarnessVLA orchestration loop on Unitree G1 / G1D to
+        address error accumulation in end-to-end long-horizon rollouts. The harness
+        wraps a frozen low-level VLA as a bounded manipulation primitive alongside
+        analytic navigation, pose-alignment, and gripper primitives, while a
+        high-level scheduler performs stage decomposition, structured-observation
+        verification, and failure recovery with task memory.</p>
+      <p><strong>One-Shot Cross-Domain Adaptation for World Action Models.</strong>
+        Constructed a zero-leakage multi-task benchmark (<em>RoboTwin-OneShot</em>)
+        on OpenWAM (12.4B) decoupling camera-viewpoint (<code>D_Cam</code>) and
+        appearance (<code>D_App</code>) shifts under strictly 1-shot target
+        demonstrations. Controlled ablations showed that target-RGB-only VideoDiT
+        Q/V LoRA (<code>r=8</code>, 50:50 source replay, frozen ActionDiT) lifts
+        outdoor L2 <code>stack_bowls_two</code> from 0/30 to 20/30 while retaining
+        8/10 source-domain performance, whereas target action supervision collapses
+        generalization; further developed training-free <em>WAM-Rectify</em>
+        observation-space rectification, raising locked 3-task <code>D_Cam</code>
+        confirmation from 0/30 (base) and 2/30 (fine-tuned control) to 17/30
+        (56.7%, exact McNemar <em>p</em> = 7.6&times;10<sup>&minus;6</sup>).</p>
+      <p><strong>OneAnker "One Home, One Map" Spatial Memory &amp; 20 TOPS Edge-Hub Verification.</strong>
+        Built an end-to-end multi-device home spatial memory pipeline fusing legacy
+        vacuum/mower Cartographer <code>.pbstream</code> maps, fixed cameras, mobile
+        captures, and smart-glasses views without rescanning across Home2, EgoLife,
+        ProcTHOR, a 7-camera 60 s photorealistic villa (18 m &times; 16 m), and a
+        multi-human/multi-robot meeting room. Cross-source rigid alignment converged
+        registration RMSE to 4.60 cm (villa) and 3.02 cm (meeting room), coupled with
+        HY-WorldMirror-2.0 3D reconstruction, zero-leakage single-stream Qwen2.5-VL
+        event recording (78/78 isolated re-run match), and Spatial-GraphRAG QA;
+        completed Roofline modeling and ablations for a 20 TOPS MindBase edge hub,
+        cutting VLM calls by 85.7%–87.6% via track-level gating (44.9 ms P99 alert
+        bypass) with 23.9 MB INT8 CPU retrieval (&le;43.2 ms P95).</p>
+      <p><strong>Ultra-Compact Spatial Memory for Lifelong Embodied Navigation.</strong>
+        Addressed persistent visual-memory bloat and context-eviction amnesia on
+        lifelong multi-target HM3D GOAT-Bench via zero-VLM-SFT 2-stage
+        <code>SpatialResidualVQ</code>, compressing 122.8 KB Qwen2.5-VL + DINOv3
+        panoramic features by 7,680&times; into 16 B/view <code>uint8</code> codes.
+        A 0.82M <code>DualCosineProbe</code> and eviction-conditioned soft retriever
+        decode only selected historical views (3.4 ms) back into the frozen VLM visual
+        pathway, reaching 50.61% SR on Dev-290 (2,148 subtasks) and 54.13% SR on
+        blind Holdout Vault-70 (521 subtasks), outperforming discrete-token SFT
+        baselines by 8.9–14.0 pp with &lt;0.2% latency overhead.</p>
+      <p><strong>Panorama-Grounded Active-Exploration 3D World Model (Lyra 2.0 + 3DGS).</strong>
+        Explored single-360&deg;-panorama-grounded active camera planning in Lyra 2.0
+        to reconstruct freely explorable 6-DoF HD 3DGS scenes without simulators or
+        ground-truth meshes. Source-level audits of <code>Sparse3DCache</code> traced
+        grid artifacts to per-step DMD <code>x0</code> point-cloud overrides, leading
+        to decoupled memory hygiene (anchor-slot pinning and bad-depth pruning) that
+        preserves native 80-frame photorealism while improving multi-round spatial
+        consistency.</p>
+      <p><strong>Deformable Garment Dynamic Grasping Simulation (MuJoCo / Genesis).</strong>
+        Built soft-cloth physics benchmarks in MuJoCo and Genesis featuring 3D sewn
+        tubular garments (T-shirts and trousers) on a continuously moving conveyor
+        belt, paired with a single 6-DoF dual-gripper arm and an RGB-D
+        <code>DualGraspAffordanceNet</code> for end-to-end training and closed-loop
+        evaluation of crumpled-garment picking and bin placement.</p>
+    </div>
     <div class="gallery anker-gallery">
       <video controls muted playsinline preload="metadata"
         aria-label="Page management demonstration on a Unitree robot">

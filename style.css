@@ -139,6 +139,19 @@ p{margin:0 0 14px}
 .sys h3{margin:0 0 4px;font-size:17px;font-weight:650;line-height:1.38}
 .sys .meta{color:var(--muted);font-size:14px;margin:0 0 10px}
 .sys p{margin:0 0 12px;}
+.work-items{
+  display:flex;flex-direction:column;gap:12px;margin:12px 0 16px;
+}
+.work-items p{
+  margin:0;padding-left:12px;border-left:2px solid var(--rule);
+  font-size:14.6px;line-height:1.66;color:var(--fg);
+}
+.work-items p strong{color:var(--accent);font-weight:650}
+.work-items code{
+  font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;
+  font-size:0.88em;padding:1px 5px;border-radius:4px;
+  background:var(--badge);color:var(--fg);
+}
 .videobox{
   position:relative;width:100%;padding-top:56.25%;border-radius:8px;
   overflow:hidden;border:1px solid var(--rule);background:var(--card);
