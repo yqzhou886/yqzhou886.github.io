@@ -24,51 +24,66 @@
       <a href="https://github.com/yqzhou886">GitHub</a><span>/</span>
       <a href="https://space.bilibili.com/53309716">Bilibili</a><span>/</span>
       <a href="cv-en.pdf">CV</a><span>/</span>
-      <a href="library.html">Paper library</a><span>/</span>
-      <a href="blog.html">Blog</a>
+      <a href="library.html">Paper library</a>
     </div>
-    <div class="langsw"><a href="index.html" class="on">English</a><span>|</span><a href="zh.html" >中文</a></div>
   </div>
 </header>
 
-<section class="bio">
-  <h2>About</h2><hr>
+<nav class="section-nav" aria-label="Section navigation">
+  <div class="nav-links">
+    <a href="#background">Education</a>
+    <a href="#publications">Publications</a>
+    <a href="#projects">Projects &amp; Internship</a>
+    <a href="#capabilities">Capabilities</a>
+    <a href="#honors">Honors</a>
+    <a href="#paper-library">Library</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div class="langsw"><a href="index.html" class="on">English</a><span>|</span><a href="zh.html">中文</a></div>
+</nav>
+
+<section class="bio section-first" id="background">
+  <h2>Academic Background</h2><hr>
   <p>My current research focuses on enabling robots to better understand the
     real world and interact with it reliably over long horizons.</p>
   <blockquote>“If you can see, look. If you can look, observe.”
     <cite>— José Saramago, <em>Blindness</em></cite></blockquote>
+
+  <div class="edu-list">
+    <div class="edu-item">
+      <div class="edu-period">2023.09 – present</div>
+      <div class="edu-body">
+        <h3>Zhejiang University</h3>
+        <p class="edu-degree">Ph.D. student, College of Computer Science and Technology · Intelligent Vehicle Research Center · Advised by Prof. Zhijie Pan</p>
+        <p class="edu-detail">Research on embodied AI, vision-and-language navigation, world models, streaming VLM systems, and 3D perception. Outstanding Student (2024) and Head of Academic Affairs, Ph.D. Student Union.</p>
+      </div>
+    </div>
+    <div class="edu-item">
+      <div class="edu-period">2019.09 – 2023.06</div>
+      <div class="edu-body">
+        <h3>Chongqing University</h3>
+        <p class="edu-degree">B.Eng., College of Computer Science · Computer Science and Technology (Excellence Program) · CET-6: 580</p>
+        <p class="edu-detail">National Scholarship (2022), Huawei "Rising Star" Scholarship, Top-10 Youth League Member and Outstanding Student (2020–2022), and Outstanding Completion of the National Undergraduate Innovation Program.</p>
+      </div>
+    </div>
+  </div>
 </section>
 
-<section>
-  <h2>News</h2><hr>
-  <div class="row"><div class="k">2026.07</div><div class="v">
-    <em>Imagine, Interpret, Act</em> submitted to AAAI 2027.</div></div>
-  <div class="row"><div class="k">2026.05</div><div class="v">
-    <em>RouteGuide</em> submitted to ACL ARR.</div></div>
-  <div class="row"><div class="k">2025.10</div><div class="v">
-    Vehicle control for the Tianmen Mountain autonomous vehicle challenge.</div></div>
-  <div class="row"><div class="k">2025</div><div class="v">
-    <em>CurbMapping</em> (first author) and a LiDAR-inertial-encoder SLAM paper
-    accepted at CAC 2025.</div></div>
-  <div class="row"><div class="k">2024.11</div><div class="v">
-    Autonomous loader and sweeper deployed at Lanshan Port, Shandong.</div></div>
-</section>
-
-<section>
-  <h2>Blog</h2><hr>
-  <div class="row"><div class="k">2026.08</div><div class="v">
-    <a href="imagine-interpret-act-talk.html"><strong>Imagine, Interpret, Act</strong>: how goal-relative progress shapes latent world models and improves action search.</a>
-  </div></div>
-  <div class="row"><div class="k">2026.08</div><div class="v">
-    <a href="vla-next-step.html">From current experiments, what should VLA research do next?</a>
-  </div></div>
-  <p class="lead"><a href="blog.html">Browse all research notes →</a></p>
-</section>
-
-<section>
+<section id="publications">
   <h2>Publications</h2><hr>
 
   <p class="grouplabel">Under review</p>
+
+  <div class="pub">
+    <span class="t">SceneWatch: Token-Efficient Event Recording for Continuous Scene Monitoring</span>
+    <span class="a"><b>Yiqun Zhou</b> et al.</span>
+    <div class="v"><span class="venue">Submitted to CVPR 2027</span>
+      <a href="scenewatch.pdf" download>PDF</a></div>
+    <div class="result">A streaming VLM system for fixed-camera event recording combining Token-Level Sparsification (TLS) and Semantic-Level Gating (SLG). On Qwen3-VL-8B across MEVA, VIRAT, and WarehouseSim, TLS cuts uncached prefill tokens by 48.3%, SLG reduces generated tokens by 17.1% while keeping 96.8% of baseline event coverage, and improves Top-5 event-search action recall by 18.8% on multi-activity clips.</div>
+    <img class="pub-figure" src="scenewatch.png"
+      alt="SceneWatch overview of Token-Level Sparsification and Semantic-Level Gating"
+      loading="lazy">
+  </div>
 
   <div class="pub">
     <span class="t">RouteGuide: Fast VLN Adaptation from a Successful Video</span>
@@ -91,8 +106,7 @@
       Yuechen Wu, Feixiang Jing</span>
     <div class="v"><span class="venue">AAAI 2027</span>
       <span class="badge">FIRST AUTHOR</span>
-      <a href="imagine-interpret-act.pdf" download>PDF</a>
-      <a href="imagine-interpret-act-talk.html">Blog post</a></div>
+      <a href="imagine-interpret-act.pdf" download>PDF</a></div>
     <div class="result">Shapes predictive world-model latents into a goal-relative progress coordinate and uses it to initialize multimodal search, improving closed-loop control without reward labels or a new evaluator.</div>
     <img class="pub-figure" src="imagine-interpret-act.png"
       alt="Qualitative visual-control comparison across LeWM, CEM and LSP iterations"
@@ -123,7 +137,7 @@
     <div class="result">Introduces an edge-side Evidence Transaction: the planner declares a typed evidence contract once, while the LAN edge ranks cameras, performs bounded capture and validation, and returns one atomic commit or abort. On a 56-state replay, Spotter-Txn matched the all-camera baseline at 41/56 valid recoveries while using a median of one camera and 0.209 MB of camera data, versus eight cameras and 1.586 MB.</div>
   </div>
 
-  <div class="pub">
+  <div class="pub no-rule">
     <span class="t">TopoMoE: Topology-Aware Expert Routing for Mixture-of-Experts
       Inference over Mobile Edge Networks</span>
     <span class="a"><b>Yiqun Zhou</b>, Jiaxiang Zhou, Yuhao Chen, Fanqi Kong,
@@ -189,7 +203,7 @@
       loading="lazy">
   </div>
 
-  <div class="pub">
+  <div class="pub no-rule">
     <span class="t">Privacy-Preserving Dynamic Average Consensus via Random
       Number Perturbation</span>
     <span class="a">Lan Gao, <b>Yiqun Zhou</b>, Xin Chen, Runfeng Cai,
@@ -208,64 +222,14 @@
     under dynamic demand.</p>
 </section>
 
-<section class="paper-library" id="paper-library">
-  <h2>Paper Library</h2><hr>
-  <div class="library-intro">
-    <div class="library-copy">
-      <p class="lead">A read-only index of the annotated part of my Zotero library, organized around the topics I keep returning to in research.</p>
-      <div class="library-stats" aria-label="Zotero library statistics">
-        <div><strong>736</strong><span>items</span></div>
-        <div><strong>277</strong><span>annotated papers</span></div>
-        <div><strong>5,490</strong><span>annotations</span></div>
-        <div><strong>537</strong><span>local PDFs</span></div>
-      </div>
-      <div class="library-topics" aria-label="Paper library topics">
-        <span>VLA / embodied AI</span><span>world models</span><span>3D perception</span><span>autonomous driving</span>
-      </div>
-    </div>
-    <a class="library-link" href="library.html">
-      <span class="library-link-kicker">ZOTERO / READING ROOM</span>
-      <strong>Browse the research map <span aria-hidden="true">↗</span></strong>
-      <span>Search titles, filter by annotation depth, and trace themes over time.</span>
-    </a>
-  </div>
-</section>
-
-<section>
-  <h2>Research Projects</h2><hr>
-  <div class="sys">
-    <h3>Key technologies for vehicle-control operating systems</h3>
-    <p class="meta">NSFC Joint Fund for Regional Innovation and Development · Led by Beihang University ·
-      Zhejiang University as collaborating institution · mid-term review March 2025</p>
-    <p>I contributed to the implementation of the SmartKit mixed-criticality
-      system and completed ROS fault-recovery validation on an unmanned vehicle
-      platform. The system uses virtualization for parallel execution and safety
-      isolation across multiple operating systems, with a real-time OS monitoring
-      the Linux guest and switching to a preloaded backup VM on failure. The work
-      was published at IROS 2024; I prepared the mid-term review materials and
-      presented as the Zhejiang University representative.</p>
-  </div>
-
-  <div class="sys">
-    <h3>Automated test and verification toolchain for automotive ECU software</h3>
-    <p class="meta">National Key R&amp;D Program of China, "New Energy Vehicles"
-      key special project · Led by Beihang University · Zhejiang University as
-      participating institution</p>
-    <p>I organized the ZJU student team through system development, designed the
-      ECU inspection platform and ASAM protocol layer, and integrated the system
-      with HIL rigs so test cases could be generated and executed automatically.
-      I wrote the mid-term and final defense materials, organized expert
-      meetings and the final project acceptance meeting, and led the acceptance
-      demonstration.</p>
-  </div>
-</section>
-
-<section>
-  <h2>Engineering Projects</h2><hr>
+<section id="projects">
+  <h2>Projects &amp; Internship</h2><hr>
   <p class="lead">I have developed and deployed systems in the field on
   manipulators, legged robots and a range of unmanned vehicles.</p>
 
-  <div class="sys">
+  <p class="grouplabel">Industry Internship</p>
+
+  <div class="sys no-rule">
     <h3>Deploying VLA policies and vision-language navigation on real robots</h3>
     <p class="meta">Anker Innovations · Internship · 2025 – present</p>
     <p>I built a physical-robot data-collection and deployment environment with a
@@ -296,6 +260,8 @@
     </div>
     <p class="caption">Selected Anker internship work: teleoperation, manipulation, vision-language navigation and HarnessVLA closed-loop evaluation.</p>
   </div>
+
+  <p class="grouplabel">Engineering Projects</p>
 
   <div class="sys">
     <h3>Techinao RoboNeo — outdoor autonomous cleaning vehicles</h3>
@@ -359,7 +325,7 @@
     </div>
   </div>
 
-  <div class="sys">
+  <div class="sys no-rule">
     <h3>Tianmen Mountain autonomous vehicle challenge — vehicle control</h3>
     <p class="meta">2025</p>
     <p>I was responsible for vehicle control, adapting and tuning openpilot's
@@ -372,9 +338,37 @@
               allowfullscreen="true" title="openpilot control"></iframe>
     </div>
   </div>
+
+  <p class="grouplabel">Research Projects</p>
+
+  <div class="sys">
+    <h3>Key technologies for vehicle-control operating systems</h3>
+    <p class="meta">NSFC Joint Fund for Regional Innovation and Development · Led by Beihang University ·
+      Zhejiang University as collaborating institution · mid-term review March 2025</p>
+    <p>I contributed to the implementation of the SmartKit mixed-criticality
+      system and completed ROS fault-recovery validation on an unmanned vehicle
+      platform. The system uses virtualization for parallel execution and safety
+      isolation across multiple operating systems, with a real-time OS monitoring
+      the Linux guest and switching to a preloaded backup VM on failure. The work
+      was published at IROS 2024; I prepared the mid-term review materials and
+      presented as the Zhejiang University representative.</p>
+  </div>
+
+  <div class="sys no-rule">
+    <h3>Automated test and verification toolchain for automotive ECU software</h3>
+    <p class="meta">National Key R&amp;D Program of China, "New Energy Vehicles"
+      key special project · Led by Beihang University · Zhejiang University as
+      participating institution</p>
+    <p>I organized the ZJU student team through system development, designed the
+      ECU inspection platform and ASAM protocol layer, and integrated the system
+      with HIL rigs so test cases could be generated and executed automatically.
+      I wrote the mid-term and final defense materials, organized expert
+      meetings and the final project acceptance meeting, and led the acceptance
+      demonstration.</p>
+  </div>
 </section>
 
-<section>
+<section id="capabilities">
   <h2>Research Capabilities</h2><hr>
   <div class="row"><div class="k">Perception</div><div class="v">
     I carry mapping, relocalization and calibration through the full pipeline
@@ -405,20 +399,9 @@
   </div></div>
 </section>
 
-<section>
-  <h2>Education</h2><hr>
-  <div class="row"><div class="k">2023 – present</div><div class="v">
-    <strong>Zhejiang University</strong> — Ph.D. student, Computer
-    Science and Technology. Advised by Prof. Zhijie Pan.
-  </div></div>
-  <div class="row"><div class="k">2019 – 2023</div><div class="v">
-    <strong>Chongqing University</strong> — B.Eng., Computer Science and
-    Technology (Excellence Program).
-  </div></div>
-</section>
-
-<section>
-  <h2>Awards</h2><hr>
+<section id="honors">
+  <h2>Honors &amp; News</h2><hr>
+  <p class="grouplabel">Awards</p>
   <div class="row"><div class="k">2024</div><div class="v">
     Outstanding Student, Zhejiang University · Head of Academic Affairs,
     Ph.D. Student Union
@@ -432,22 +415,47 @@
   <div class="row"><div class="k">2020 – 2022</div><div class="v">
     Top-10 Youth League Member and Outstanding Student, Chongqing University
   </div></div>
+
+  <p class="grouplabel">News</p>
+  <div class="row"><div class="k">2026</div><div class="v">
+    <em>SceneWatch</em> submitted to CVPR 2027.</div></div>
+  <div class="row"><div class="k">2026.07</div><div class="v">
+    <em>Imagine, Interpret, Act</em> submitted to AAAI 2027.</div></div>
+  <div class="row"><div class="k">2026.05</div><div class="v">
+    <em>RouteGuide</em> submitted to ACL ARR.</div></div>
+  <div class="row"><div class="k">2025.10</div><div class="v">
+    Vehicle control for the Tianmen Mountain autonomous vehicle challenge.</div></div>
+  <div class="row"><div class="k">2025</div><div class="v">
+    <em>CurbMapping</em> (first author) and a LiDAR-inertial-encoder SLAM paper
+    accepted at CAC 2025.</div></div>
+  <div class="row"><div class="k">2024.11</div><div class="v">
+    Autonomous loader and sweeper deployed at Lanshan Port, Shandong.</div></div>
 </section>
 
-<section>
-  <h2>Contact</h2><hr>
-  <div class="contact">
-    <img src="wechat.png" alt="WeChat QR code">
-    <div class="info">
-      <p>Email: <a href="mailto:z-yq@live.cn">z-yq@live.cn</a></p>
-      <p>WeChat: scan the QR code</p>
-      <p>Happy to talk about embodied AI, vision-and-language navigation, and
-        real-robot deployment.</p>
+<section class="paper-library" id="paper-library">
+  <h2>Paper Library</h2><hr>
+  <div class="library-intro">
+    <div class="library-copy">
+      <p class="lead">A read-only index of the annotated part of my Zotero library, organized around the topics I keep returning to in research.</p>
+      <div class="library-stats" aria-label="Zotero library statistics">
+        <div><strong>736</strong><span>items</span></div>
+        <div><strong>277</strong><span>annotated papers</span></div>
+        <div><strong>5,490</strong><span>annotations</span></div>
+        <div><strong>537</strong><span>local PDFs</span></div>
+      </div>
+      <div class="library-topics" aria-label="Paper library topics">
+        <span>VLA / embodied AI</span><span>world models</span><span>3D perception</span><span>autonomous driving</span>
+      </div>
     </div>
+    <a class="library-link" href="library.html">
+      <span class="library-link-kicker">ZOTERO / READING ROOM</span>
+      <strong>Browse the research map <span aria-hidden="true">↗</span></strong>
+      <span>Search titles, filter by annotation depth, and trace themes over time.</span>
+    </a>
   </div>
 </section>
 
-<section>
+<section id="resources">
   <h2>Learning Collection</h2><hr>
   <div class="resources">
     <a class="resource" href="https://github.com/pengsida/learning_research" target="_blank" rel="noopener noreferrer">
@@ -493,7 +501,20 @@
   </div>
 </section>
 
-<footer>Last updated August 2026 · Hosted on GitHub Pages.</footer>
+<section id="contact">
+  <h2>Contact</h2><hr>
+  <div class="contact">
+    <img src="wechat.png" alt="WeChat QR code">
+    <div class="info">
+      <p>Email: <a href="mailto:z-yq@live.cn">z-yq@live.cn</a></p>
+      <p>WeChat: scan the QR code</p>
+      <p>Happy to talk about embodied AI, vision-and-language navigation, and
+        real-robot deployment.</p>
+    </div>
+  </div>
+</section>
+
+<footer>Last updated December 2026 · Hosted on GitHub Pages.</footer>
 
 </div>
 </body>

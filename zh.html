@@ -23,49 +23,65 @@
       <a href="https://github.com/yqzhou886">GitHub</a><span>/</span>
       <a href="https://space.bilibili.com/53309716">Bilibili</a><span>/</span>
       <a href="cv.pdf">简历</a><span>/</span>
-      <a href="library.html">论文库</a><span>/</span>
-      <a href="blog.html">博客</a>
+      <a href="library.html">论文库</a>
     </div>
-    <div class="langsw"><a href="index.html" >English</a><span>|</span><a href="zh.html" class="on">中文</a></div>
   </div>
 </header>
 
-<section class="bio">
-  <h2>关于</h2><hr>
+<nav class="section-nav" aria-label="页面导航">
+  <div class="nav-links">
+    <a href="#background">教育经历</a>
+    <a href="#publications">论文</a>
+    <a href="#projects">项目与实习</a>
+    <a href="#capabilities">科研能力</a>
+    <a href="#honors">荣誉与近况</a>
+    <a href="#paper-library">论文库</a>
+    <a href="#contact">联系</a>
+  </div>
+  <div class="langsw"><a href="index.html">English</a><span>|</span><a href="zh.html" class="on">中文</a></div>
+</nav>
+
+<section class="bio section-first" id="background">
+  <h2>教育与科研经历</h2><hr>
   <p>我目前的研究聚焦于让机器人更好地理解真实世界，并与之进行长期、可靠的互动。</p>
   <blockquote>“如果你能看，就要看见；如果你能看见，就要仔细观察。”
     <cite>——若泽·萨拉马戈《失明症漫记》</cite></blockquote>
+
+  <div class="edu-list">
+    <div class="edu-item">
+      <div class="edu-period">2023.09 – 至今</div>
+      <div class="edu-body">
+        <h3>浙江大学</h3>
+        <p class="edu-degree">博士生 · 计算机科学与技术学院 · 智能汽车研究中心 · 导师：潘之杰 教授</p>
+        <p class="edu-detail">研究方向涵盖具身智能、视觉语言导航、世界模型、流式视觉语言系统与三维感知；获浙江大学优秀学生（2024），任博士生会学术部部长。</p>
+      </div>
+    </div>
+    <div class="edu-item">
+      <div class="edu-period">2019.09 – 2023.06</div>
+      <div class="edu-body">
+        <h3>重庆大学</h3>
+        <p class="edu-degree">本科 · 计算机学院 · 计算机科学与技术（卓越计划）· CET-6 580</p>
+        <p class="edu-detail">获国家奖学金（2022）、华为智能基座奖学金“未来之星”、重庆大学十佳共青团员与优秀学生（2020–2022），国家级大学生创新训练计划优秀结题。</p>
+      </div>
+    </div>
+  </div>
 </section>
 
-<section>
-  <h2>近况</h2><hr>
-  <div class="row"><div class="k">2026.07</div><div class="v">
-    <em>Imagine, Interpret, Act</em> 投稿 AAAI 2027。</div></div>
-  <div class="row"><div class="k">2026.05</div><div class="v">
-    <em>RouteGuide</em> 投稿 ACL ARR。</div></div>
-  <div class="row"><div class="k">2025.10</div><div class="v">
-    参加天门山无人车挑战赛，负责车辆控制。</div></div>
-  <div class="row"><div class="k">2025</div><div class="v">
-    <em>CurbMapping</em>（第一作者）与激光雷达惯性里程计 SLAM 论文被 CAC 2025 录用。</div></div>
-  <div class="row"><div class="k">2024.11</div><div class="v">
-    无人铲车与无人扫地车在山东岚山港完成现场部署。</div></div>
-</section>
-
-<section>
-  <h2>博客</h2><hr>
-  <div class="row"><div class="k">2026.08</div><div class="v">
-    <a href="imagine-interpret-act-talk.html"><strong>Imagine, Interpret, Act：</strong>让时间 latent 具有目标相关的进度感，并用它改善动作搜索。</a>
-  </div></div>
-  <div class="row"><div class="k">2026.08</div><div class="v">
-    <a href="vla-next-step.html">从目前的实验效果看，VLA 下一步做什么？</a>
-  </div></div>
-  <p class="lead"><a href="blog.html">查看全部研究笔记 →</a></p>
-</section>
-
-<section>
+<section id="publications">
   <h2>论文</h2><hr>
 
   <p class="grouplabel">审稿中</p>
+
+  <div class="pub">
+    <span class="t">SceneWatch: Token-Efficient Event Recording for Continuous Scene Monitoring</span>
+    <span class="a"><b>Yiqun Zhou</b> et al.</span>
+    <div class="v"><span class="venue">投稿 CVPR 2027</span>
+      <a href="scenewatch.pdf" download>PDF</a></div>
+    <div class="result">面向固定摄像头持续场景监测的流式 VLM 事件记录系统，结合 Token-Level Sparsification（TLS）与 Semantic-Level Gating（SLG）在保留并发新事件的同时降低输入与生成开销。在 MEVA、VIRAT 与自建仿真集 WarehouseSim 上基于 Qwen3-VL-8B 评测，TLS 将未缓存 prefill token 减少 48.3%，SLG 在保持 96.8% 事件覆盖率的同时减少 17.1% 生成 token，并将多活动片段的 Top-5 动作检索召回率提升 18.8%。</div>
+    <img class="pub-figure" src="scenewatch.png"
+      alt="SceneWatch Token-Level Sparsification 与 Semantic-Level Gating 系统总览图"
+      loading="lazy">
+  </div>
 
   <div class="pub">
     <span class="t">RouteGuide: Fast VLN Adaptation from a Successful Video</span>
@@ -88,8 +104,7 @@
       Yuechen Wu, Feixiang Jing</span>
     <div class="v"><span class="venue">AAAI 2027</span>
       <span class="badge">第一作者</span>
-      <a href="imagine-interpret-act.pdf" download>PDF</a>
-      <a href="imagine-interpret-act-talk.html">博客解读</a></div>
+      <a href="imagine-interpret-act.pdf" download>PDF</a></div>
     <div class="result">在预测性世界模型的 latent 中学习目标相关的进度表示，并以此初始化保留多种动作模式的规划搜索，在不依赖奖励标签或改变终端评价器的情况下提升闭环控制性能。</div>
     <img class="pub-figure" src="imagine-interpret-act.png"
       alt="LeWM、CEM 与 LSP 在不同迭代阶段的视觉控制结果对比"
@@ -120,7 +135,7 @@
     <div class="result">提出边缘侧 Evidence Transaction：规划器只需声明一次带类型的证据契约，由局域网边缘节点完成相机排序、有界采集与验证，并返回一次性的提交或中止结果。在 56 个状态的回放中，Spotter-Txn 以 41/56 的有效恢复数达到全相机基线，同时中位数只使用 1 个相机、传输 0.209 MB 数据（全相机基线为 8 个相机、1.586 MB）。</div>
   </div>
 
-  <div class="pub">
+  <div class="pub no-rule">
     <span class="t">TopoMoE: Topology-Aware Expert Routing for Mixture-of-Experts
       Inference over Mobile Edge Networks</span>
     <span class="a"><b>Yiqun Zhou</b>, Jiaxiang Zhou, Yuhao Chen, Fanqi Kong,
@@ -186,7 +201,7 @@
       loading="lazy">
   </div>
 
-  <div class="pub">
+  <div class="pub no-rule">
     <span class="t">Privacy-Preserving Dynamic Average Consensus via Random
       Number Perturbation</span>
     <span class="a">Lan Gao, <b>Yiqun Zhou</b>, Xin Chen, Runfeng Cai,
@@ -203,56 +218,13 @@
     动态需求下的单车通道车辆路径优化。</p>
 </section>
 
-<section class="paper-library" id="paper-library">
-  <h2>论文库</h2><hr>
-  <div class="library-intro">
-    <div class="library-copy">
-      <p class="lead">把 Zotero 中读过、标记过的文献整理成一张可检索的研究地图；页面只读展示，不会上传或修改原始文件。</p>
-      <div class="library-stats" aria-label="Zotero 论文库统计">
-        <div><strong>736</strong><span>篇文献</span></div>
-        <div><strong>277</strong><span>篇已批注</span></div>
-        <div><strong>5,490</strong><span>条批注</span></div>
-        <div><strong>537</strong><span>份本地 PDF</span></div>
-      </div>
-      <div class="library-topics" aria-label="论文库主题">
-        <span>VLA / 具身智能</span><span>世界模型</span><span>3D 感知</span><span>自动驾驶</span>
-      </div>
-    </div>
-    <a class="library-link" href="library.html">
-      <span class="library-link-kicker">ZOTERO / READING ROOM</span>
-      <strong>打开研究脉络 <span aria-hidden="true">↗</span></strong>
-      <span>搜索论文标题，按主题和批注量筛选，并沿时间轴回看阅读轨迹。</span>
-    </a>
-  </div>
-</section>
-
-<section>
-  <h2>课题项目</h2><hr>
-  <div class="sys">
-    <h3>智能网联汽车的车控操作系统关键技术研究</h3>
-    <p class="meta">国家自然科学基金区域创新发展联合基金 · 北京航空航天大学牵头 ·
-      浙江大学为合作单位 · 2025 年 3 月完成中期汇报</p>
-    <p>参与 SmartKit 混合关键系统的实现，并在无人车平台完成 ROS 故障恢复验证。
-      系统通过虚拟化实现多操作系统并行与安全隔离，由实时操作系统监控 Linux 客户机，
-      故障时切换至预加载的备用虚拟机，相关成果发表于 IROS 2024。
-      主笔中期答辩材料，并作为浙江大学代表参与答辩。</p>
-  </div>
-
-  <div class="sys">
-    <h3>汽车电控单元软件自动化测试验证工具</h3>
-    <p class="meta">国家重点研发计划“新能源汽车”重点专项 · 北京航空航天大学牵头 ·
-      浙江大学为参与单位</p>
-    <p>组织浙大学生团队完成系统开发，设计 ECU 智能检测平台与 ASAM 协议层，
-      完成与 HIL 设备的对接，使测试用例可自动生成与执行。
-      主笔课题中期与结题答辩材料，组织筹备专家会议与结题验收会议，并牵头验收演示。</p>
-  </div>
-</section>
-
-<section>
-  <h2>工程项目</h2><hr>
+<section id="projects">
+  <h2>项目与实习</h2><hr>
   <p class="lead">我在机械臂、足式机器人与各类无人车上完成过系统开发与现场部署。</p>
 
-  <div class="sys">
+  <p class="grouplabel">企业实习</p>
+
+  <div class="sys no-rule">
     <h3>VLA 与视觉语言导航的真机部署</h3>
     <p class="meta">安克创新 Anker · 实习 · 2025 至今</p>
     <p>从零搭建真机采集与部署环境：以 PICO 头显构建遥操作示教系统，配合定位模块提供连续可复现的
@@ -279,6 +251,8 @@
     </div>
     <p class="caption">安克实习期间的部分工作：遥操作、机械臂操作、视觉语言导航与 HarnessVLA 闭环评测。</p>
   </div>
+
+  <p class="grouplabel">工程项目</p>
 
   <div class="sys">
     <h3>Techinao RoboNeo 户外无人清洁车</h3>
@@ -329,7 +303,7 @@
     </div>
   </div>
 
-  <div class="sys">
+  <div class="sys no-rule">
     <h3>天门山无人车挑战赛 · 车辆控制</h3>
     <p class="meta">2025</p>
     <p>负责车辆控制部分，在实车上完成 openpilot 横纵向控制的适配与调试。
@@ -341,9 +315,30 @@
               allowfullscreen="true" title="openpilot 控制"></iframe>
     </div>
   </div>
+
+  <p class="grouplabel">科研课题</p>
+
+  <div class="sys">
+    <h3>智能网联汽车的车控操作系统关键技术研究</h3>
+    <p class="meta">国家自然科学基金区域创新发展联合基金 · 北京航空航天大学牵头 ·
+      浙江大学为合作单位 · 2025 年 3 月完成中期汇报</p>
+    <p>参与 SmartKit 混合关键系统的实现，并在无人车平台完成 ROS 故障恢复验证。
+      系统通过虚拟化实现多操作系统并行与安全隔离，由实时操作系统监控 Linux 客户机，
+      故障时切换至预加载的备用虚拟机，相关成果发表于 IROS 2024。
+      主笔中期答辩材料，并作为浙江大学代表参与答辩。</p>
+  </div>
+
+  <div class="sys no-rule">
+    <h3>汽车电控单元软件自动化测试验证工具</h3>
+    <p class="meta">国家重点研发计划“新能源汽车”重点专项 · 北京航空航天大学牵头 ·
+      浙江大学为参与单位</p>
+    <p>组织浙大学生团队完成系统开发，设计 ECU 智能检测平台与 ASAM 协议层，
+      完成与 HIL 设备的对接，使测试用例可自动生成与执行。
+      主笔课题中期与结题答辩材料，组织筹备专家会议与结题验收会议，并牵头验收演示。</p>
+  </div>
 </section>
 
-<section>
+<section id="capabilities">
   <h2>科研能力</h2><hr>
   <div class="row"><div class="k">感知与定位</div><div class="v">
     能在大规模真实场景中完成建图、重定位与标定的完整链路，并在特征稀疏、
@@ -365,19 +360,9 @@
   </div></div>
 </section>
 
-<section>
-  <h2>教育背景</h2><hr>
-  <div class="row"><div class="k">2023 至今</div><div class="v">
-    <strong>浙江大学</strong> — 博士生，计算机科学与技术。
-    导师：潘之杰 教授。
-  </div></div>
-  <div class="row"><div class="k">2019 – 2023</div><div class="v">
-    <strong>重庆大学</strong> — 本科，计算机科学与技术（卓越计划）。
-  </div></div>
-</section>
-
-<section>
-  <h2>荣誉</h2><hr>
+<section id="honors">
+  <h2>荣誉与近况</h2><hr>
+  <p class="grouplabel">荣誉奖项</p>
   <div class="row"><div class="k">2024</div><div class="v">
     浙江大学优秀学生 · 博士生会学术部部长
   </div></div>
@@ -389,21 +374,46 @@
   <div class="row"><div class="k">2020 – 2022</div><div class="v">
     重庆大学十佳共青团员 · 优秀学生
   </div></div>
+
+  <p class="grouplabel">近况</p>
+  <div class="row"><div class="k">2026</div><div class="v">
+    <em>SceneWatch</em> 投稿 CVPR 2027。</div></div>
+  <div class="row"><div class="k">2026.07</div><div class="v">
+    <em>Imagine, Interpret, Act</em> 投稿 AAAI 2027。</div></div>
+  <div class="row"><div class="k">2026.05</div><div class="v">
+    <em>RouteGuide</em> 投稿 ACL ARR。</div></div>
+  <div class="row"><div class="k">2025.10</div><div class="v">
+    参加天门山无人车挑战赛，负责车辆控制。</div></div>
+  <div class="row"><div class="k">2025</div><div class="v">
+    <em>CurbMapping</em>（第一作者）与激光雷达惯性里程计 SLAM 论文被 CAC 2025 录用。</div></div>
+  <div class="row"><div class="k">2024.11</div><div class="v">
+    无人铲车与无人扫地车在山东岚山港完成现场部署。</div></div>
 </section>
 
-<section>
-  <h2>联系</h2><hr>
-  <div class="contact">
-    <img src="wechat.png" alt="微信二维码">
-    <div class="info">
-      <p>邮箱：<a href="mailto:z-yq@live.cn">z-yq@live.cn</a></p>
-      <p>微信：扫描左侧二维码</p>
-      <p>欢迎就具身智能、视觉语言导航与真机部署相关的工作交流与合作。</p>
+<section class="paper-library" id="paper-library">
+  <h2>论文库</h2><hr>
+  <div class="library-intro">
+    <div class="library-copy">
+      <p class="lead">把 Zotero 中读过、标记过的文献整理成一张可检索的研究地图；页面只读展示，不会上传或修改原始文件。</p>
+      <div class="library-stats" aria-label="Zotero 论文库统计">
+        <div><strong>736</strong><span>篇文献</span></div>
+        <div><strong>277</strong><span>篇已批注</span></div>
+        <div><strong>5,490</strong><span>条批注</span></div>
+        <div><strong>537</strong><span>份本地 PDF</span></div>
+      </div>
+      <div class="library-topics" aria-label="论文库主题">
+        <span>VLA / 具身智能</span><span>世界模型</span><span>3D 感知</span><span>自动驾驶</span>
+      </div>
     </div>
+    <a class="library-link" href="library.html">
+      <span class="library-link-kicker">ZOTERO / READING ROOM</span>
+      <strong>打开研究脉络 <span aria-hidden="true">↗</span></strong>
+      <span>搜索论文标题，按主题和批注量筛选，并沿时间轴回看阅读轨迹。</span>
+    </a>
   </div>
 </section>
 
-<section>
+<section id="resources">
   <h2>学习资料收藏</h2><hr>
   <div class="resources">
     <a class="resource" href="https://github.com/pengsida/learning_research" target="_blank" rel="noopener noreferrer">
@@ -449,7 +459,19 @@
   </div>
 </section>
 
-<footer>最后更新于 2026 年 8 月 · 由 GitHub Pages 托管。</footer>
+<section id="contact">
+  <h2>联系</h2><hr>
+  <div class="contact">
+    <img src="wechat.png" alt="微信二维码">
+    <div class="info">
+      <p>邮箱：<a href="mailto:z-yq@live.cn">z-yq@live.cn</a></p>
+      <p>微信：扫描左侧二维码</p>
+      <p>欢迎就具身智能、视觉语言导航与真机部署相关的工作交流与合作。</p>
+    </div>
+  </div>
+</section>
+
+<footer>最后更新于 2026 年 12 月 · 由 GitHub Pages 托管。</footer>
 
 </div>
 </body>
